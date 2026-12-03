@@ -136,7 +136,7 @@ In **Appearance → Sidebar navigation**, enable **Dashboard** to show it in the
 <details>
 <summary>Where do I change the charts displayed in the Dashboard?</summary>
 
-Go to **Run → Dashboard → Customize**. Test Studio opens an editable report copy. Click **Save** to keep it. See the [Dashboard guide](./Dashboard.md).
+Go to **Quality → Dashboard → Customize**. Test Studio opens an editable report copy. Click **Save** to keep it. See the [Dashboard guide](./Dashboard.md).
 
 </details>
 
