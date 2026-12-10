@@ -83,6 +83,8 @@ Accepting a line confirms the behavior belongs on the list. Verifying a test con
 
 Open **Review** from the line when available, or open **Quality → Reviews**. Inspect the test and its run evidence against the sentence. Verify it if the evidence supports the behavior. Request changes if the test needs work, and describe what is missing. After the agent revises the test, ask for a fresh published run before reviewing it again. A change to previously verified test content can require verification again.
 
+See [Reviews](./Reviews.md) for what to inspect and how to record a decision.
+
 ## Use Coverage as an AI agent
 
 Work from the bound ZeuZ test repository. Confirm the workspace and branch before reading server status or publishing results.
