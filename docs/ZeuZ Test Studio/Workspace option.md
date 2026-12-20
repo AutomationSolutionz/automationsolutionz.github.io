@@ -2,197 +2,305 @@
 sidebar_position: 2
 sidebar_label: Workspaces
 id: workspace
-title: Workspace
+title: Workspaces
 ---
 
 import MetaCard from '@site/src/components/MetaCard/';
+import DocScreenshot from '@site/src/components/DocScreenshot';
 
-A **Workspace** in ZeuZ Test Studio is a dedicated environment for organizing project context, resources, and collaborators required for AI-assisted testing and test development.
+A **Workspace** is the home for a product's tests, branches, run history, and collaborators. Each workspace has its own ZeuZ-hosted Git repository for tests. Optionally link your application code so your coding agent has context when writing tests.
 
 <MetaCard
 availableFrom="202605"
 difficulty="🟢 Easy"
-lastUpdated="27 Sep, 2026"
+lastUpdated="20 Dec, 2026"
 />
 
-###  Why it matters / Use Cases:
-- **Centralized Test Project**: Keeps the testing work and related resources organized in one dedicated environment.
-- **Repository Management**: Connects the test repository to keep source code, branches, and generated tests synchronized.
-- **Knowledge Management**: Allows users to analyze connected knowledge sources and use relevant project context for testing.
-- **Local Project Integration**: Enables users to link a local project repository with the workspace.
-- **Team Collaboration**: Allows team members to access the workspace and collaborate on testing activities.
-- **Test Ownership**: Helps teams manage access and ownership of testing resources within the project.
+## Why it matters / Use Cases
+
+- **Organize testing by product or team**: Create a workspace for Example Books and invite your teammates. Everyone on the team can find the product’s test cases and review past test runs without sorting through results from other products.
+- **Share and version automated tests**: Use the hosted test repository to sync changes across computers and work together on the same test cases.
+- **Give AI context for writing tests**: Use a linked application repository so your coding agent can refer to the product code when drafting tests.
+- **Develop test changes on a branch**: Create a branch such as `feature/checkout` to update checkout tests and their variables and attachments before sharing the changes with the team.
+- **Control who can contribute**: Invite reviewers with **Read** access, test authors with **Write** access, and workspace administrators with **Admin** access.
 
 ## Prerequisites
-- **Workspace**: An existing workspace should be available, or the user should have permission to create a new one.
-- **Test Repository**: A test repository should be available if the project requires source code and automated test files.
-- **Local Project Access**: Access to the local project or repository is required if users want to link it to the workspace.
-- **Team Member Access**: The required users should have appropriate access if collaboration is needed.
 
-## Features
-### Create a Workspace
-- From the left-side panel, click the **Workspaces** option to navigate to the Workspace page.
-- After navigating to the Workspaces page, users can create a new workspace by selecting **+ New workspace** from the left-side panel.
-- To create a new workspace, enter a name for the workspace and then click the **Create** button.
+- **ZeuZ account**: Sign in to Test Studio with your ZeuZ account.
+- **Workspace access**: To open an existing workspace, you need access to it. If a teammate invited you, accept the invitation under **Pending invitations**. The **Team** section shows your role and what actions it allows.
+- **Permission to create or manage a workspace**: Your account needs workspace management permission to create a workspace. Inviting teammates requires the **Admin** workspace role or ownership, along with workspace management permission.
+- **Desktop app and local folder, when needed**: Use the desktop app to open a local project, clone the test repository, or sync a local copy. For **Open local project**, have access to the application folder on your computer and repository push permission. Test Studio prepares the hosted test repository when it creates the workspace.
 
-  ![](/img/zeuz-test-studio/create-option.png)
+## Find or create a workspace
 
-  ![](/img/zeuz-test-studio/workspace-name.png)
+Sign in to Test Studio with your ZeuZ account. In the top navigation bar, select **Workspace** → **Workspaces** to see your workspaces in the left sidebar.
 
-  ![](/img/zeuz-test-studio/create-workspace.png)
+<img style={{display: "block", maxWidth: "100%", aspectRatio: "450 / 451", height: "auto", objectFit: "cover", objectPosition: "bottom", borderRadius: "6px"}} width="450" src="/img/zeuz-test-studio/workspaces/workspace-menu.png" alt="Workspace menu open with Workspaces as the first option and Testing Workspace selected in the sidebar" />
 
-### Top Section of the Workspace Page
-- The top section of the Workspace page displays the **Workspace name** and provides options to manage the workspace. It also highlights the main purposes of the workspace:  
-  - **Keep project work together**: Provides a focused environment for organizing tests for a product area.
-  - **Connect your test repository**: Allows users to connect a test repository and keep source code, branches, and generated tests synchronized.
-  - **Collaborate with your team**: Supports sharing workspace access, knowledge, and test ownership with team members.
-  - **Rename**: Allows users to change the workspace name.
-  - **Delete**: Allows users to delete the workspace.
-  - **Migrate in development**: Displays a migration option that is currently under development.
+- Use the search field to filter the workspace list by name. Select a workspace to open its project page.
+- Under **Pending invitations**, accept an invitation to add the workspace to your list.
+- Select **+ New workspace**, enter a **Workspace name**, and select **Create**. Test Studio prepares the hosted test repository and, on desktop, sets up a local clone.
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/new-workspace.png" alt="New workspace dialog with the Workspace name field and Create button" />
 
-  ![](/img/zeuz-test-studio/top-workspace.png)
+### Open a local project on desktop
 
-### Workspace Page Tabs
-- The Workspace page contains two tabs: **Overview** and **Branches**.
+**Missing the folder icon?** In the browser, **+ New workspace** fills the row. Use it to create a workspace. To open a folder on your computer, launch **Test Studio** from the Windows Start menu and select **Workspace** → **Workspaces**.
 
-#### Overview
-- It displays the main workspace information, including the connected test repository, knowledge sources, linked code repositories, and collaborators.
-  #### Test Repository
-  - The **Test Repository** section displays the repository connected to the workspace and provides repository management options.
-    - **Repository Name**: Displays the name of the connected test repository.
-    - **Branch**: A branch is a separate version of a repository that allows users to work on changes independently without affecting the main codebase. It shows the current branch, such as **main**.
-    - **Repository Status**: Displays the latest push date and the repository storage usage.
-    - **Sync Status**: Indicates whether the repository on the machine is synchronized with the remote repository.
-    - **Sync**: Updates the local repository with the latest changes.
-    - **Commit**: Allows users to commit changes to the repository.
-    - **Push**: Allows users to push committed changes to the remote repository.
-    - **Copy Clone URL**: Copies the repository's clone URL.
-    - **Edit**: Allows users to edit the repository configuration.
-    - **Folder Option**: Provides access to the repository files or folder.
+<div style={{display: "flex", flexWrap: "wrap", gap: "1rem"}}>
+  <div style={{width: 280, maxWidth: "100%"}}>
+    **Browser**
 
-  ![](/img/zeuz-test-studio/test-repository.png)
+    <DocScreenshot src="/img/zeuz-test-studio/workspaces/workspace-web-sidebar.png" alt="Browser sidebar with a full-width New workspace button and no folder icon" />
+  </div>
+  <div style={{width: 280, maxWidth: "100%"}}>
+    **Desktop app**
 
-  #### Knowledge Sources and Linked Code Repositories
-  - The **Knowledge Sources** section allows users to manage project sources that can provide additional context for Test Studio.
-    - **Analyze Knowledge Sources**: Allows users to analyze the available knowledge sources and make relevant project information available for AI-assisted testing.
-    - **Linked Code Repositories**: Displays the local project or repository linked to the workspace.
-    - **Link Local Project**: Allows users to connect a local project to the workspace.
-    - **Linked here**: Indicates that the displayed project is currently linked to the workspace.
-    - **Unlink**: Allows users to remove the linked project from the workspace.
+    <DocScreenshot src="/img/zeuz-test-studio/workspaces/open-local-project.png" alt="Desktop sidebar with the Open local project folder icon immediately to the right of New workspace" />
+  </div>
+</div>
 
-  ![](/img/zeuz-test-studio/link-repository.png)
+In the desktop app, select the small folder icon (**Open local project**) to the right of **+ New workspace**, above the search box. Choose your product folder. If the project is already linked, Test Studio opens its workspace. Otherwise, Test Studio creates a workspace and sets up its test repository. If the folder has no Git history, Test Studio asks whether to create the first commit.
 
-  #### How to Link a Local Project to a Workspace?
-  - To link a local project to a workspace, first click on the **Link local project** button.
+## Workspace overview
 
-  ![](/img/zeuz-test-studio/link-local.png)
+Select **Open test cases** to view and manage the tests in this workspace. **Working on** shows the active branch, and **Repository details** opens the hosted repository and local sync controls.
 
-  - After linking a local project to a workspace, users can **analyze the knowledge source**. This process scans the entire repository and uses AI to build a structured summary of the project, similar to a blueprint, helping Test Studio understand the application's structure and relevant context.
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/workspace-overview-live.png" alt="Testing Workspace showing Your tests, Test storage, Branches, Application code, Team, Time Zone, Certifications, and the Get started guide" />
 
-  ![](/img/zeuz-test-studio/linked-knowledge.png)
+Use **Time Zone → Change** to set the time zone that defines reporting days and when nightly reports are built.
 
-  ![](/img/zeuz-test-studio/build-product.png)
+### Certifications
 
-  :::note
-  The “Analyze Knowledge Sources” button remains unavailable until a local project is linked.
+Choose which frameworks appear on the **Security** page for this workspace.
 
-  ![](/img/zeuz-test-studio/unavailable-button.png)
+1. Scroll to **Certifications** below **Time Zone**.
+2. Select or clear individual checkboxes, or select **Turn all on** to include every framework.
+3. Select **Save** at the bottom left of the list. The button stays disabled until you change the selection.
 
-  :::
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/certifications.png" alt="Certifications with one framework unchecked and the Save button enabled at the bottom left" />
 
-  #### Collaborators
-  - The **Collaborators** option allows users to invite other users to the workspace and assign them specific permissions. Click Invite to add users from the relevant project. When inviting a user, select the required permission level:  
-    - **Read**: Allows the user to view the workspace and its content.
-    - **Write**: Allows the user to view the workspace and create test cases.
-    - **Admin**: Provides full access to the workspace.
-  - After selecting the required permission, click **Invite** to send the invitation. The invited user is initially shown as **Pending**. Once the user accepts the invitation, the status is updated to indicate that the invitation has been accepted.
-  - The **Remove collaborator** option allows workspace administrators to remove a collaborator from the workspace, removing the user’s access and assigned permissions.
+### Get started
 
-  ![](/img/zeuz-test-studio/collaborators-invite.png)
+The **Get started** panel on the right of the workspace overview highlights the next suggested step. Select any item to open your tests or start a guided walkthrough. You can work through the steps in any order.
 
-  ![](/img/zeuz-test-studio/invite-collaborator.png)
+1. **Open your test cases** – View and manage all test cases associated with the selected workspace and its active branch. You can review existing test cases or create new ones.
+2. **Try changes on a branch** – Work on a separate [branch](#branches) within your workspace to try out changes without affecting the main branch.
+3. **Link your application code** (optional) - Guides you through connecting an [application repository](#application-code). Your coding agent can use the linked code to write tests that follow your app’s screens and workflows.
+4. **Invite a teammate (optional)** – Share your workspace with teammates and assign [access levels](#collaborators) to control what they can view, edit, or manage.
 
-  :::note
-  Users with access to the specific workspace can also be invited using the **Search users** option.
+Select **×** in the upper-right corner of the panel to close it. To start the guide again, select **Replay tutorial** on the workspace overview.
 
-  :::
+### Test repository
 
----
+Under **Test storage**, select **Repository details** to see the repository name, current branch, last push, and storage usage. Select **Copy clone URL** to copy the repository address.
 
-#### Branches
-- **Branches** are separate versions of the connected test repository that allow users to manage and work with different sets of test code and changes independently.
-- It displays the total number of branches available in the workspace and provides options to create and manage them.
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/repository-details.png" alt="Repository details with the rename pencil next to Copy clone URL and Sync below it" />
 
-  ![](/img/zeuz-test-studio/branch-number.png)
+#### Rename test repository
 
-- **New branch**: Allows users to create a new branch.
-  - To create a new branch, click the **+ New branch** button.
-  - After clicking the **+ New branch** button, "Create a Branch" window appears.
-  - The **Create a branch** window allows users to create a new branch based on an existing parent branch. It contains the following fields and options:  
-    - **Branch name**: Enter a name for the new branch, such as feature/login.
-    - **Parent Branch**: Specifies the existing branch from which the new branch will be created.
-    - **Cancel**: Closes the window without creating a branch.
-    - **Create branch**: Creates the new branch using the specified branch name and parent branch.
+You need workspace management permission and write access to the workspace.
 
-  ![](/img/zeuz-test-studio/create-branch.png)
+1. Select the pencil icon next to **Copy clone URL**.
+2. In **Repository name**, enter a name such as `checkout-tests`. Use up to 100 lowercase letters, digits, periods, underscores, or hyphens. Start with a letter or digit and omit the `.git` suffix.
+3. Select **Save**. Renaming changes the clone URL. The repository stays in the same location on the server.
 
-- **main**: Displays the available branch. It is marked as **Default** and **Checked out**, indicating that it is the workspace’s default branch and is currently selected.
-- **Branch Information**: Displays the number of **variables**, **attachments**, and **runs** associated with the branch.
-- **Run Status**: Indicates that some runs on the workspace's default branch are still queued or currently executing.
-- **Manage branches**: The three-dot menu provides additional branch management options, including the following:  
-  - **Rename**: It allows users to change the name of an existing branch without changing its associated test data or history.
-  - **Delete**: It allows users to remove an existing branch from the workspace when it is no longer needed.
-- **Cleanup**: Allows users to scan for unreferenced items, such as rows, stored files, and repository references. The items are not deleted automatically; users must review and specify what should be removed.
-- **Scan for unreferenced items**: Starts a scan to identify items that are no longer referenced by any branch, run, or record.
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/rename-test-repository.png" alt="Rename test repository dialog showing Repository name, Cancel, and Save" />
 
-  ![](/img/zeuz-test-studio/branches-tab.png)
+If you use the repository outside Test Studio, select **Copy clone URL** again and update any tools that use the old address.
 
-  :::note
-  If no unreferenced items are found, the **Scan again** button appears on the right side.
+#### Work with a local copy
 
-  ![](/img/zeuz-test-studio/branch-scan.png)
+Under **On this machine**, select **Clone test repo** if you need a local copy. **Sync** commits local changes, pulls remote changes, and pushes changes if your role and permissions allow it and the repository has enough storage space.
 
-  :::
+### Application code
+
+Expand **Application code** on the workspace overview. **Your app's code** lists the repositories linked to this workspace. Your coding agent uses these repositories to write tests for your application.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/application-code.png" alt="Application code section listing three linked source repositories" />
+
+### Collaborators
+
+#### Invite a collaborator
+
+Workspace owners and admins with workspace management permission can invite teammates.
+
+1. In **Team**, select **Invite**.
+2. In **Invite collaborator**, search for a ZeuZ user and select their name from the results.
+3. Under **Role**, choose **Read**, **Write**, or **Admin**.
+4. Select **Invite** to send the invitation.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/invite-collaborator.png" alt="Invite collaborator dialog with Test User selected, Role set to Write, and the Invite button enabled" />
+
+| Role | Workspace access |
+| --- | --- |
+| **Read** | View workspace content. |
+| **Write** | View and contribute tests. Actions such as pushing also require the corresponding ZeuZ permission. |
+| **Admin** | Manage workspace members and branches when the account has the required ZeuZ permissions. |
+
+#### Check whether an invitation was accepted
+
+The invitation stays pending until the recipient accepts it under **Workspaces → Pending invitations**. To confirm acceptance, open **Team** and look for the green **Accepted** badge beside the collaborator’s name. The role appears on the right.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/team.png" alt="Collaborators list showing a green Accepted badge beside Sazid and the Admin role on the right" />
+
+Owners and eligible admins can change a collaborator's role or remove their access from the **Team** section.
+
+## Branches
+
+A **branch** is a separate copy of your workspace’s test cases, variables, and attachments. The branch you copy from is called the **parent branch**. Switch to the new branch before editing your tests. Your changes stay on that branch until you merge them into the parent.
+
+For example, create `feature/login` from `main` and switch to it. Add a test for an incorrect password and run it to check the result. When you’ve reviewed the changes, merge `feature/login` into `main` so your teammates can use the new test.
+
+Select **Branches** on the workspace overview. **Checked out** marks the branch you are working on. **Default** marks the branch used for new clones. In this example, `main` has both labels.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/branch-overview.png" alt="Branches panel showing main as Default and Checked out, with Switch branch and New branch on the right" />
+
+### Create a branch
+
+1. Select **+ New branch**.
+2. Enter a **Branch name**, such as `feature/login`.
+3. Under **Parent Branch**, choose the branch to copy, such as `main`.
+4. Select **Create branch**.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/branch-create.png" alt="Create a branch dialog with feature/login as the branch name and main as the parent" />
+
+The new branch starts with a copy of the parent’s test cases, variables, and attachments. Chats and earlier test runs stay on the parent branch.
+
+### Switch branches
+
+1. Select **Switch branch** to bring the branch list into view. If the workspace has more than 25 branches, use **Filter branches** to search by name.
+2. Find the branch you want to work on and select **Switch to this branch** in its row.
+3. Before editing tests, check that **Checked out** appears beside the branch you selected.
+
+In this example, `main` is checked out. Select **Switch to this branch** beside `feature/login`. If your workspace only has `main`, [create a branch](#create-a-branch) first.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/branch-switch.png" alt="Example branch list with main checked out and Switch to this branch beside feature/login" />
+
+### Merge changes into the parent branch
+
+After you switch to `feature/login`, check that **From main** appears under its name. This tells you that `main` is the parent branch that will receive your changes.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/branch-merge.png" alt="Example showing feature/login checked out and Merge into main beside Switch branch above the list" />
+
+1. Select **Merge into main** above the branch list. The button names the parent branch. If the active branch has no parent, this button is unavailable.
+2. Review the changes and confirm the merge when you are ready to apply them to `main`.
+
+To preview the process, select **Learn how to merge branches** below the list. The walkthrough highlights **Merge into main**. Selecting **Next** advances the tutorial without merging any changes.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/branch-merge-guide.png" alt="Merge it back walkthrough highlighting Merge into main while feature/login is checked out" />
+
+### Manage or restore a branch
+
+Workspace admins can open the three-dot menu at the right of a branch. The available actions depend on the branch. In this example, `main` is the default branch and **Delete** is disabled.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/branch-menu.png" alt="Branch menu showing Rename and a disabled Delete action" />
+
+**Why is Delete disabled?**
+
+Test Studio disables **Delete** if either of these conditions applies. If both apply, resolve both before trying again.
+
+- **The branch is the workspace default**: Open the three-dot menu on another branch and select **Make default**. If the workspace has only one branch, [create another branch](#create-a-branch) first.
+- **Test runs are queued or running on the branch**: Wait for those runs to finish, then reopen the branch menu.
+
+**Branch actions**
+
+- **Rename** changes the branch name. Earlier runs keep the name recorded at the time.
+- **Make default** sets the branch used for new clones and moves default-branch push protection to it.
+- **Delete** removes an eligible branch from the active list. To recover it, expand **Deleted branches** and select **Restore** before the date shown.
+
+### Clean up unused items
+
+Workspace admins can select **Cleanup → Scan for unreferenced items** to find rows, stored files, and repository references that are no longer in use. The scan only lists candidates. Review them carefully because confirming cleanup permanently removes the selected items.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/branch-cleanup.png" alt="Cleanup panel with the Scan for unreferenced items button" />
+
+## Rename, delete, or restore a workspace
+
+Open the workspace you want to change. Select **Workspace settings** in the upper-right corner of the overview to see **Rename** and **Delete**.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/workspace-settings.png" alt="Workspace settings menu with Rename and Delete" />
+
+### Rename a workspace
+
+Select **Rename**, replace the text in **Workspace name**, and select **Save**.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/workspace-rename.png" alt="Rename workspace dialog with the current name selected and the Save button at the bottom right" />
+
+### Delete a workspace
+
+If you own the workspace and have workspace management permission, select **Workspace settings → Delete**. Check that you have the correct workspace open, type `CONFIRM` in uppercase, and select **Delete**.
+
+Test Studio keeps the test repository as a backup for 30 days. Restore the workspace during that period if you need it back.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/workspace-delete.png" alt="Delete this workspace dialog showing the 30-day backup period and the field for typing CONFIRM" />
+
+### Restore a workspace
+
+1. Select **Show recently deleted** at the bottom of the Workspaces sidebar.
+2. Find the workspace by name and select **Restore**, the curved arrow immediately to the left of the red trash icon. This restores the workspace, its test repository, and its branches.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/workspace-restore.png" alt="Expanded recently deleted list with a curved Restore arrow and a red trash icon beside each workspace" />
+
+### Permanently delete a workspace
+
+**This action cannot be undone.** It erases the repository and its history, run reports and artifacts, attachments, scheduled runs, and allocated test IDs.
+
+In the recently deleted list, select the red trash icon (**Delete permanently**) beside the workspace. Type the exact workspace name to enable **Delete permanently**, then select it to confirm.
+
+<DocScreenshot src="/img/zeuz-test-studio/workspaces/workspace-permanent-delete.png" alt="Permanent deletion warning with a field for the workspace name and a disabled Delete permanently button" />
 
 ## FAQs / Troubleshooting
 
-<details>
-<summary>What is a workspace in Test Studio?</summary>
+### FAQs
 
-A workspace is a dedicated environment for organizing project context, resources, repositories, and collaborators for testing activities.
+<details>
+<summary>What is the difference between the test repository and Application code?</summary>
+
+The **test repository** stores the workspace's tests in ZeuZ. **Application code** lists the product repositories that your coding agent can refer to when writing those tests.
 
 </details>
 
 <details>
-<summary>Why is the Analyze Knowledge Sources option unavailable?</summary>
+<summary>What is the difference between Default and Checked out?</summary>
 
-The option may remain unavailable until a local project or repository is linked to the workspace.
-
-</details>
-
-<details>
-<summary>Can I rename or delete a branch?</summary>
-
-Yes. The three-dot menu for a branch provides options to **Rename** or **Delete** the branch.
+**Default** marks the branch selected for new clones. **Checked out** marks the branch you are currently working on. To change your active branch, open **Branches** and select **Switch to this branch** on the branch you want.
 
 </details>
 
 <details>
-<summary>What does “No unreferenced items found” mean during cleanup?</summary>
+<summary>Can I recover a deleted workspace or branch?</summary>
 
-It means the scan did not find any items that are currently unreferenced by the workspace branches or related records.
+For a workspace, expand **Recently deleted** in the Workspaces list and select **Restore**. For a branch, open **Branches → Deleted branches** and select **Restore** before the date shown.
 
 </details>
 
 <details>
-<summary>What should I do if I cannot find my workspace?</summary>
+<summary>Why do report dates differ from my computer's date?</summary>
 
-Check the Workspaces section in the left-side panel and use the available search option to locate the required workspace. Also verify that the user has the necessary workspace access.
+Reports use the workspace's **Time Zone** to determine when each reporting day starts and when nightly reports are built. Check the configured time zone on the workspace overview.
 
 </details>
 
-## Changelog
+### Troubleshooting
 
-- A dedicated workspace for creating, refining, comparing, and versioning AI-generated UI mockups [[202605](/blog/zeuz-platform-202605/)]
+**A workspace is missing from my list**
 
----
+1. Clear **Search workspaces** and verify that you are signed in with the ZeuZ account that has access.
+2. If a teammate invited you, accept the invitation under **Pending invitations**. If it is missing, ask the workspace admin to check the recipient and invitation status in **Team**.
+3. If the workspace was deleted, expand **Recently deleted** and look for **Restore**.
+
+**A workspace action is missing or disabled**
+
+- For **New workspace**, check that your account has permission to create workspaces.
+- For **Invite** or **New branch**, ask the workspace owner to verify your role. Branch creation also requires a provisioned test repository.
+- For **Delete** in **Workspace settings**, check that you are the workspace owner and have workspace management permission.
+
+**The repository won't sync or my changes didn't reach ZeuZ**
+
+1. On desktop, open **Repository details → On this machine**. If there is no local test clone, select **Clone test repo**.
+2. If Studio shows a branch mismatch, check **Working on** in the overview and the branch checked out in your local clone. Switch to the intended branch before syncing.
+3. If **Sync** reports that changes were saved locally but could not be pushed, read the status message. Check your **Write** or **Admin** workspace role, repository push permission, and available repository storage.
+
+**The linked application code is unavailable on this computer**
+
+In **Application code**, check the repository names under **Your app's code**. If the desktop app asks for a local folder, use **Open local project** in the Workspaces list and select the folder for the matching repository.
